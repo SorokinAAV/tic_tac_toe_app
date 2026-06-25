@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: tic-tac-toe
+  threads:
+    virtual:
+      enabled: true   # Enables virtual threads for Tomcat (Spring Boot 3.2+)
+
+server:
+  port: 8080
+
+# Points session service at the engine's REST endpoints (loopback for single-module deploy)
+game-engine:
+  base-url: http://localhost:${server.port}
+
+simulation:
+  move-delay-ms: 500   # Milliseconds between automated moves (visualization pace)
+  strategy: minimax    # random | minimax
